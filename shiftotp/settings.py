@@ -11,9 +11,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Load environment variables from .env file
 load_dotenv(BASE_DIR / ".env")
 
-SECRET_KEY = os.environ.get(
-    "SECRET_KEY", "insecure-dev-key-change-me-in-production"
-)
+SECRET_KEY = os.environ['SECRET_KEY']
 
 DEBUG = os.getenv("DEBUG", "False").strip().lower() in ("true", "1", "yes", "on")
 
@@ -40,11 +38,7 @@ FIELD_ENCRYPTION_KEYS = [
 
 FRONTEND_URL = os.environ.get("FRONTEND_URL", "")
 
-ALLOWED_HOSTS = [
-    h.strip().rstrip("/").split("://")[-1]
-    for h in FRONTEND_URL.split(",")
-    if h.strip()
-] + ["localhost", "127.0.0.1"]
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "*").split(",") if h.strip()]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
