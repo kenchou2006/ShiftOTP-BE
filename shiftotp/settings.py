@@ -29,10 +29,7 @@ DEFAULT_SUPERUSER_PASSWORD = os.environ.get("DEFAULT_SUPERUSER_PASSWORD", "Shift
 # print(Fernet.generate_key().decode())"
 FIELD_ENCRYPTION_KEYS = [
     k.strip()
-    for k in os.environ.get(
-        "FIELD_ENCRYPTION_KEYS",
-        "VuYf2G6p0v4A2w_RZ8Jobk5jzmUZGykERIlobmwC-8c=",  # dev only
-    ).split(",")
+    for k in os.environ.get("FIELD_ENCRYPTION_KEYS", "").split(",")
     if k.strip()
 ]
 

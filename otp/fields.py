@@ -47,9 +47,17 @@ class EncryptedTextField(models.TextField):
         try:
             return fernet.decrypt(value.encode()).decode()
         except (InvalidToken, ValueError):
-            # Not a Fernet token — legacy plaintext from before encryption
-            # was added, or a manually-restored row. Surface it unchanged
-            # instead of crashing; the next save() encrypts it properly.
+            # If the value looks like a Fernet token (starts with gAAAAA), it means
+            # we are missing the correct decryption key. We shouldn't return the
+            # ciphertext as-is, because the application will crash mysteriously later.
+            if value.startswith("gAAAAA"):
+                raise ValueError(
+                    "Failed to decrypt database field. You may have changed "
+                    "FIELD_ENCRYPTION_KEYS without keeping the old key in the list."
+                )
+            
+            # Otherwise, assume it's legacy plaintext from before encryption
+            # was added, or a manually-restored row. Surface it unchanged.
             return value
 
     def to_python(self, value):
